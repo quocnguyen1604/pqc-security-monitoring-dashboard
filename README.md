@@ -4,10 +4,14 @@ A university software engineering project that presents a local, fictional view 
 
 The single-page dashboard brings together organizational and customer-specific migration status, proposed customer-deadline readiness, HNDL estimates by data class, organizational risks, connection-level exposure, filterable security events, and an initial customer report preview.
 
+The organizational overview also includes a repository-level cryptographic implementation assessment. It clarifies that the ML-KEM-768 labels are synthetic and that external production systems have not been assessed.
+
 ## Scope and limitations
 
 - Connection, risk, event, and customer data-flow records are local synthetic data.
 - The application does not monitor real infrastructure, connect to external services, or perform cryptographic operations.
+- The cryptographic implementation assessment is limited to this prototype repository. It is not a vulnerability scanner and does not establish the security of external or production systems.
+- No actual ML-KEM implementation or relevant cryptographic library was identified in the inspected prototype repository and dependency tree. Production environments remain unassessed.
 - HNDL ratings describe potential future exposure; they are not evidence that traffic has been collected.
 - Unexpected fallback events are indicators for review, not proof of a successful attack.
 - PQC coverage measures ML-KEM adoption. It is not a complete security score and does not replace the separate overall risk status.
@@ -75,13 +79,17 @@ npm run preview
 │   │   ├── customer/              Reusable customer exposure presentation
 │   │   └── ui/                   Shared badges, metric cards, headers, and states
 │   ├── config/                   Proposed customer deadline and reporting assumptions
-│   ├── data/                     Local synthetic connections, events, risks, and customer data flows
+│   ├── data/
+│   │   ├── cryptographicAssessment.ts Local repository-level assessment statements
+│   │   └── mock*.ts              Local synthetic connections, events, risks, and customer data flows
 │   ├── features/
 │   │   ├── connections/          Searchable and filterable connection inventory
 │   │   ├── customer/              Customer deadline, HNDL, and report preview sections
 │   │   ├── events/               Severity/type filters and expandable event context
 │   │   ├── migration/            Migration KPIs, status chart, and blocker details
-│   │   ├── overview/             Executive status, KPIs, and adoption chart
+│   │   ├── overview/
+│   │   │   ├── CryptographicImplementationAssessment.tsx Repository assessment panel
+│   │   │   └── ...               Executive status, KPIs, and adoption charts
 │   │   └── risks/                Organizational risks and severity chart
 │   ├── services/
 │   │   ├── customerMigration.ts Customer migration metrics and deadline assessment
@@ -90,6 +98,7 @@ npm run preview
 │   │   ├── metrics.ts            Coverage, counts, and chart distributions
 │   │   └── riskAssessment.ts     Connection risk and overall status rules
 │   └── types/
+│       ├── cryptographicAssessment.ts Repository assessment item and status types
 │       ├── customerReporting.ts  Customer data class and flow models
 │       └── security.ts           Shared connection, event, and risk types
 └── tests/
