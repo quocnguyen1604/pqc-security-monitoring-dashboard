@@ -10,6 +10,7 @@ import { SectionHeader } from '../../components/ui/SectionHeader'
 import { ExecutiveStatusPanel } from './ExecutiveStatusPanel'
 import { PqcAdoptionChart } from './PqcAdoptionChart'
 import { RiskDistributionChart } from '../risks/RiskDistributionChart'
+import { CryptographicImplementationAssessment } from './CryptographicImplementationAssessment'
 
 const metrics = calculateMetrics(mockConnections, mockEvents)
 const overallStatus = calculateOverallSecurityStatus(mockConnections, mockEvents)
@@ -25,6 +26,8 @@ export function OverviewFeature() {
       />
 
       <ExecutiveStatusPanel status={overallStatus} />
+
+      <CryptographicImplementationAssessment />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
         <MetricCard label="PQC coverage" value={`${metrics.pqcCoveragePercentage.toFixed(0)}%`} helperText="ML-KEM share of all connections; not an overall security score." icon={Percent} />
