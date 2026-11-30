@@ -314,3 +314,100 @@ Update the report structure based on the feedback and review it again before sha
 **Review history:**
 
 2026-11-17: Added in Sprint 2 because the customer report feature needs Product Owner review before sharing.
+
+
+R-12: External production ML-KEM implementations may be vulnerable and are not assessed
+Date identified: 2026-11-19
+Probability: Medium
+Impact: High
+Risk status: Open
+
+Description: The reported ML-KEM timing vulnerability may affect external production systems. Our investigation only covered the dashboard prototype and did not assess external systems, their cryptographic libraries, or their versions.
+
+Potential consequences: External systems may remain vulnerable to timing attacks, potentially allowing attackers to recover long-term keys and decrypt protected traffic. Dashboard users may incorrectly assume their systems are safe.
+
+Mitigation strategy: Clearly label external production environments as Not assessed. Ask system owners to identify their cryptographic libraries, versions, key usage, and ML-KEM implementations. Compare this information with the reported advisory.
+
+Contingency plan: If an affected implementation is identified, follow the vendor's guidance, update the affected library, rotate exposed keys where required, and assess potentially affected traffic.
+
+Review history: 2026-11-28: Reviewed during Sprint 3. The prototype assessment was completed, but external production systems remain unassessed.
+
+R-13: The reported vulnerability advisory cannot be conclusively identified
+Date identified: 2026-11-19
+Probability: Medium
+Impact: Medium
+Risk status: Open
+
+Description: Sarah's advisory did not include a CVE identifier, affected cryptographic library, or version. The team could not conclusively identify the exact vulnerability from the available information.
+
+Potential consequences: The investigation may be incomplete, and potentially affected systems or software versions may not be identified.
+
+Mitigation strategy: Request the CVE identifier, advisory link, affected library, or version information from Sarah. Continue the investigation using repository evidence and avoid guessing the vulnerability details.
+
+Contingency plan: When additional information is available, check the affected versions against the project's dependencies and any relevant external systems.
+
+Review history: 2026-11-28: Reviewed during Sprint 3. The advisory could not be conclusively identified with the available information.
+
+R-14: The dashboard may be mistaken for evidence of verified cryptographic protection
+Date identified: 2026-11-28
+Probability: Medium
+Impact: High
+Risk status: Mitigated
+
+Description: Users may interpret ML-KEM-768 labels or PQC coverage values as proof that cryptographic implementations are active and providing verified protection, even though the dashboard uses synthetic data.
+
+Potential consequences: Users may make security decisions based on incorrect assumptions about their cryptographic protection or vulnerability status.
+
+Mitigation strategy: Added the Cryptographic Implementation Assessment panel and clarified that ML-KEM-768 values are synthetic labels. The dashboard distinguishes recorded algorithm adoption from verified implementation and overall security risk.
+
+Contingency plan: If users misunderstand the dashboard, further clarify the labels, limitations, and assessment status in the interface and documentation.
+
+Review history: 2026-11-28: Reviewed during Sprint 3. The assessment panel and synthetic-data clarification were added to reduce this risk.
+
+R-15: Future cryptographic vulnerabilities may be noticed too late
+Date identified: 2026-11-28
+Probability: Medium
+Impact: High
+Risk status: Open
+
+Description: The project does not currently include a dedicated process for monitoring cryptographic library vulnerabilities, advisories, or implementation versions. Future vulnerabilities may therefore be discovered late.
+
+Potential consequences: A vulnerable dependency or implementation may remain in use longer than necessary, increasing the risk of exposure.
+
+Mitigation strategy: Record cryptographic libraries and versions for relevant systems, review security advisories regularly, and perform dependency checks such as npm audit. Automated dependency checks may not detect every cryptographic vulnerability, so relevant vendor advisories and security information must also be reviewed.
+
+Contingency plan: If a vulnerability is discovered, identify affected implementations and versions, review the vendor guidance, and plan necessary updates and key rotation.
+
+Review history: 2026-11-28: Identified during Sprint 3. A dedicated vulnerability monitoring process is not implemented in the prototype.
+
+R-16: Security information may be shared outside the organization or directly with customers
+Date identified: 2026-11-19
+Probability: Low
+Impact: High
+Risk status: Mitigated
+
+Description: Vulnerability investigation findings or internal security information may be shared outside the organization or directly with customers without following the agreed communication process.
+
+Potential consequences: Sensitive information may be disclosed, customers may receive incomplete or unverified information, and communication may become inconsistent.
+
+Mitigation strategy: Keep investigation findings internal and share them with the Security Officer and Product Owner. Customer-facing communication must be handled through Emma. Keep customer reports as drafts until they are reviewed and approved.
+
+Contingency plan: If information is shared incorrectly, inform Sarah and Emma immediately, clarify the information, and follow their instructions for correcting the communication.
+
+Review history: 2026-11-28: Reviewed during Sprint 3. The team followed the internal communication requirement and did not contact customers directly.
+
+R-17: AI-assisted investigation may produce an incorrect security conclusion
+Date identified: 2026-11-19
+Probability: Medium
+Impact: High
+Risk status: Mitigated
+
+Description: AI tools used during the vulnerability investigation may provide incorrect or incomplete information, leading to an unsupported conclusion about whether the prototype is affected.
+
+Potential consequences: The team may incorrectly report that the prototype is affected or not affected, resulting in unnecessary actions or overlooked security concerns.
+
+Mitigation strategy: Verify AI-assisted findings directly against the source code, package.json, package-lock.json, and project dependencies. Use repository evidence as the basis for the final conclusion.
+
+Contingency plan: If an AI-assisted conclusion cannot be verified, repeat the investigation manually and review the evidence with the team before making a decision.
+
+Review history: 2026-11-28: Reviewed during Sprint 3. Findings were verified directly against the project files before the conclusion was recorded.
