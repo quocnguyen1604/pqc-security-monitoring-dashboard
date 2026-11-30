@@ -185,8 +185,8 @@ A single customer-focused report makes the information easier to review. It also
 
 ### D-12: Investigate the reported ML-KEM vulnerability using repository evidence
 
-**Date:** 2026-11-19  
-**Sprint:** Sprint 3
+- **Date:** 2026-11-19  
+- **Sprint:** Sprint 3
 
 **Context:** Sarah reported a severe ML-KEM decapsulation timing vulnerability and asked whether our dashboard was affected, which library/version was used, and what evidence we had. The advisory did not include a CVE identifier or the affected library/version.
 
@@ -196,8 +196,8 @@ A single customer-focused report makes the information easier to review. It also
 
 ### D-13: Record the vulnerability as not applicable to the prototype
 
-**Date:** 2026-11-19  
-**Sprint:** Sprint 3
+- **Date:** 2026-11-19  
+- **Sprint:** Sprint 3
 
 **Context:** The dashboard is a frontend-only React and TypeScript application using local synthetic data. No ML-KEM implementation, cryptographic library, backend, or cryptographic operations were identified. ML-KEM-768 appears only as an algorithm label in synthetic records and migration calculations.
 
@@ -207,8 +207,8 @@ A single customer-focused report makes the information easier to review. It also
 
 ### D-14: Add a cryptographic implementation assessment panel to the overview
 
-**Date:** 2026-11-28  
-**Sprint:** Sprint 3
+- **Date:** 2026-11-28  
+- **Sprint:** Sprint 3
 
 **Context:** Sarah asked about the dashboard's ability to assess the reported vulnerability and its limitations. The existing ML-KEM connection data and coverage metric could be misunderstood as evidence of actual cryptographic protection.
 
@@ -218,8 +218,8 @@ A single customer-focused report makes the information easier to review. It also
 
 ### D-15: Label ML-KEM-768 values as synthetic algorithm labels
 
-**Date:** 2026-11-28  
-**Sprint:** Sprint 3
+- **Date:** 2026-11-28  
+- **Sprint:** Sprint 3
 
 **Context:** The PQC coverage metric in D-02 counts connections recorded as ML-KEM-768. However, the synthetic records do not demonstrate actual cryptographic operations or verified protection.
 
@@ -229,8 +229,8 @@ A single customer-focused report makes the information easier to review. It also
 
 ### D-16: Report the unidentified advisory as uncertainty and keep communication internal
 
-**Date:** 2026-11-19  
-**Sprint:** Sprint 3
+- **Date:** 2026-11-19  
+- **Sprint:** Sprint 3
 
 **Context:** The reported advisory did not provide a CVE identifier, affected library, or version. Sarah also instructed the team to keep communication internal and route customer communication through Emma.
 
