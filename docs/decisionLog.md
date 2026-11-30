@@ -182,3 +182,59 @@ Add a customer report feature that brings together the proposed deadline, migrat
 **Rationale:**
 A single customer-focused report makes the information easier to review. It also keeps the main customer information together, rather than requiring the reader to combine several dashboard sections. The report is still based on synthetic data and provisional assumptions.
 
+
+### D-12: Investigate the reported ML-KEM vulnerability using repository evidence
+
+**Date:** 2026-11-19  
+**Sprint:** Sprint 3
+
+**Context:** Sarah reported a severe ML-KEM decapsulation timing vulnerability and asked whether our dashboard was affected, which library/version was used, and what evidence we had. The advisory did not include a CVE identifier or the affected library/version.
+
+**Decision:** We investigated the advisory by inspecting the repository source code, `package.json`, `package-lock.json`, and dependencies. We searched for ML-KEM, Kyber, and cryptographic operations such as key generation, encapsulation, decapsulation, and key storage.
+
+**Rationale:** This approach provided verifiable evidence from the project files. Codex helped locate relevant references, but the team checked the findings directly against the repository.
+
+### D-13: Record the vulnerability as not applicable to the prototype
+
+**Date:** 2026-11-19  
+**Sprint:** Sprint 3
+
+**Context:** The dashboard is a frontend-only React and TypeScript application using local synthetic data. No ML-KEM implementation, cryptographic library, backend, or cryptographic operations were identified. ML-KEM-768 appears only as an algorithm label in synthetic records and migration calculations.
+
+**Decision:** We concluded that the reported timing vulnerability is not applicable to the inspected prototype. No cryptographic library update or key rotation was required for the prototype. This conclusion is limited to the inspected repository and does not assess external production systems.
+
+**Rationale:** The prototype does not perform ML-KEM decapsulation or manage ML-KEM keys. Updating a nonexistent cryptographic library or rotating nonexistent keys would not address the vulnerability. External production environments remain outside the scope of this investigation.
+
+### D-14: Add a cryptographic implementation assessment panel to the overview
+
+**Date:** 2026-11-28  
+**Sprint:** Sprint 3
+
+**Context:** Sarah asked about the dashboard's ability to assess the reported vulnerability and its limitations. The existing ML-KEM connection data and coverage metric could be misunderstood as evidence of actual cryptographic protection.
+
+**Decision:** We added a Cryptographic Implementation Assessment panel to the overview. It displays the ML-KEM implementation as Not identified, cryptographic library as Not identified, prototype applicability as Not applicable, and external production environment as Not assessed. The panel also explains that the dashboard cannot detect timing side channels, verify key recovery or traffic decryption, assess external systems, or act as a vulnerability scanner.
+
+**Rationale:** The assessment makes the dashboard's actual capabilities and limitations clear. It avoids presenting unsupported security claims and aligns the dashboard with Sarah's security requirements.
+
+### D-15: Label ML-KEM-768 values as synthetic algorithm labels
+
+**Date:** 2026-11-28  
+**Sprint:** Sprint 3
+
+**Context:** The PQC coverage metric in D-02 counts connections recorded as ML-KEM-768. However, the synthetic records do not demonstrate actual cryptographic operations or verified protection.
+
+**Decision:** We clarified in the dashboard that ML-KEM-768 values are synthetic algorithm labels and do not demonstrate an actual ML-KEM implementation or verified cryptographic protection. PQC coverage represents recorded algorithm adoption and is separate from the overall security risk.
+
+**Rationale:** This clarification separates recorded algorithm labels from verified cryptographic implementation. It keeps the coverage metric useful without misleading users about the security of their systems.
+
+### D-16: Report the unidentified advisory as uncertainty and keep communication internal
+
+**Date:** 2026-11-19  
+**Sprint:** Sprint 3
+
+**Context:** The reported advisory did not provide a CVE identifier, affected library, or version. Sarah also instructed the team to keep communication internal and route customer communication through Emma.
+
+**Decision:** We documented that the advisory could not be conclusively identified and did not guess the CVE or affected version. Findings were kept within the organization and shared with the Security Officer and Product Owner. The customer report remained a draft, and no direct customer communication was made.
+
+**Rationale:** This avoids inventing vulnerability information and follows the communication instructions. Any customer-facing communication must be handled through Emma.
+
